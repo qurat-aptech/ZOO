@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Gallery - Central Zoo</title>
+    <link rel="shortcut icon" href="Images/zoologo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <a href="index.html"><img src="zoologo.png" alt="Central Zoo Logo" style="width: 100px; height: 100px;"></a>
+                <span class="logo-text">Central Zoo</span>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About Us</a></li>
+                    <li><a href="animals.html" class="nav-link">Animals</a></li>
+                    <li><a href="safari.html" class="nav-link">Safari</a></li>
+                    <li><a href="gallery.html" class="nav-link active">Gallery</a></li>
+                    <li><a href="events.html" class="nav-link">Events</a></li>
+                    <li><a href="timings.html" class="nav-link">Timings</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li>
+                        <div class="search-container">
+                            <input type="text" placeholder="Search..." id="text">
+                            <button type="submit"><i class="fas fa-search" onclick="searching()"></i></button>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-content">
+        <div class="container">
+            <div class="section-title">
+                <h2>Photo Gallery</h2>
+                <p>Explore the beauty of wildlife through our collection of stunning photographs</p>
+            </div>
+            
+            <div class="video-half">
+                <div class="video-content">
+                    <h3>Behind the Lens: Wildlife Photography</h3>
+                    <p>Watch our professional photographers in action as they capture breathtaking moments with our animals. Learn about the techniques and patience required to get the perfect shot.</p>
+                    <p>This video showcases how we document animal behavior, habitat interactions, and special moments that help us in our conservation research and education programs.</p>
+                    <div class="photography-tips">
+                        <h4>Photography Tips:</h4>
+                        <ul>
+                            <li>Best times for photography: Early morning and late afternoon</li>
+                            <li>Recommended equipment: Telephoto lenses for distance shots</li>
+                            <li>Patience is key - animals move on their own schedule!</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="video-container" style="width: 400px; height: 800px;">
+                    <video autoplay muted loop>
+                        <source src="animalsvideo3.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+            </div>
+
+            <!-- <div class="gallery-filters">
+                <button class="filter-btn active" data-filter="all">All Photos</button>
+                <button class="filter-btn" data-filter="mammals">Mammals</button>
+                <button class="filter-btn" data-filter="birds">Birds</button>
+                <button class="filter-btn" data-filter="reptiles">Reptiles</button>
+                <button class="filter-btn" data-filter="safari">Safari</button>
+                <button class="filter-btn" data-filter="habitats">Habitats</button>
+            </div> -->
+
+            <div class="gallery-grid">
+                <div class="gallery-item" data-category="mammals">
+                    <img src="lionpic.jpeg" alt="Lion">
+                    <div class="gallery-caption">African Lion - King of the Savannah</div>
+                </div>
+                <div class="gallery-item" data-category="birds">
+                    <img src="https://images.unsplash.com/photo-1551085254-e96b210db58a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=930&q=80" alt="Peacock">
+                    <div class="gallery-caption">Indian Peafowl Displaying Plumage</div>
+                </div>
+                 <div class="gallery-item" data-category="reptile">
+                    <img src="chameleonpic2.jpg" alt="chameleon">
+                    <div class="gallery-caption">Bengal Tiger in Forest Habitat</div>
+                </div>
+                <div class="gallery-item" data-category="reptiles">
+                    <img src="penguinpic2.jpg" alt="Penguin">
+                    <div class="gallery-caption">Emperor Penguin Colony</div>
+                </div>
+                <div class="gallery-item" data-category="mammals">
+                    <img src="elephantpic.jpg" alt="Elephant">
+                    <div class="gallery-caption">African Elephant Family</div>
+                </div>
+                 <div class="gallery-item" data-category="mammals">
+                    <img src="Golden Pheasant.jpg" alt="Tiger">
+                    <div class="gallery-caption">Bengal Tiger in Forest Habitat</div>
+                </div>
+                <div class="gallery-item" data-category="mammals">
+                    <img src="doplphinpic.jpg" alt="Dolphin">
+                    <div class="gallery-caption">Safari Tour in Action</div>
+                </div>
+                <div class="gallery-item" data-category="mammals">
+                    <img src="Tanzanian Zebra.jpg" alt="Zebra">
+                    <div class="gallery-caption">Pheasant Color Display</div>
+                </div>
+                 <div class="gallery-item" data-category="fish">
+                    <img src="lionfishpic.jpeg" alt="fish">
+                    <div class="gallery-caption">Bengal Tiger in Forest Habitat</div>
+                </div>
+                <div class="gallery-item" data-category="mammals">
+                    <img src="African Giraffe.jpg" alt="Giraffe">
+                    <div class="gallery-caption">Tropical Rainforest Habitat</div>
+                </div>
+                <div class="gallery-item" data-category="mammals">
+                    <img src="tigerpic.jpg" alt="Tiger">
+                    <div class="gallery-caption">Bengal Tiger in Forest Habitat</div>
+                </div>
+                 <div class="gallery-item" data-category="birds">
+                    <img src="Superb Bird-of-Paradise.jpg" alt="Birds">
+                    <div class="gallery-caption">Bengal Tiger in Forest Habitat</div>
+                </div>
+                 <div class="gallery-item" data-category="mammals">
+                    <img src="gorillapic.jpg" alt="gorilla">
+                    <div class="gallery-caption">Bengal Tiger in Forest Habitat</div>
+                </div>
+                 <div class="gallery-item" data-category="reptiles">
+                    <img src="greencobrapic.jpg" alt="cobra">
+                    <div class="gallery-caption">Bengal Tiger in Forest Habitat</div>
+                </div>
+                 <div class="gallery-item" data-category="fish">
+                    <img src="bettafishpic.jpeg" alt="fish">
+                    <div class="gallery-caption">Bengal Tiger in Forest Habitat</div>
+                </div>
+                 <div class="gallery-item" data-category="birds">
+                    <img src="Lesser Bird-of-Paradise.jpg" alt="birds">
+                    <div class="gallery-caption">Bengal Tiger in Forest Habitat</div>
+                </div>
+                 <div class="gallery-item" data-category="mammals">
+                    <img src="red panda.jpg" alt="red panda">
+                    <div class="gallery-caption">Bengal Tiger in Forest Habitat</div>
+                </div>
+                 <div class="gallery-item" data-category="reptiles">
+                    <img src="Frilled-Neck Lizard.webp" alt="lizard">
+                    <div class="gallery-caption">Bengal Tiger in Forest Habitat</div>
+                </div>
+                 <div class="gallery-item" data-category="mammals">
+                    <img src="white tiger.jpg" alt="Tiger">
+                    <div class="gallery-caption">Bengal Tiger in Forest Habitat</div>
+                </div>
+                 <div class="gallery-item" data-category="fish">
+                    <img src="jellyfishpic.jpg" alt="fish">
+                    <div class="gallery-caption">Bengal Tiger in Forest Habitat</div>
+                </div>
+                 <div class="gallery-item" data-category="reptile">
+                    <img src="greenIguanapic.jpg" alt="iguana">
+                    <div class="gallery-caption">Bengal Tiger in Forest Habitat</div>
+                </div>
+                 <div class="gallery-item" data-category="bird">
+                    <img src="Roseate Spoonbill.jpg" alt="bird">
+                    <div class="gallery-caption">Bengal Tiger in Forest Habitat</div>
+                </div>
+                 <div class="gallery-item" data-category="fish">
+                    <img src="Flowerhorn Cichlid.jpeg" alt="fish">
+                    <div class="gallery-caption">Bengal Tiger in Forest Habitat</div>
+                </div>
+                 <div class="gallery-item" data-category="mammals">
+                    <img src="kangaroopic.jpg" alt="kanagaroo">
+                    <div class="gallery-caption">Bengal Tiger in Forest Habitat</div>
+                </div>
+                 <div class="gallery-item" data-category="reptile">
+                    <img src="tuatarapic.jpeg" alt="tuatara">
+                    <div class="gallery-caption">Bengal Tiger in Forest Habitat</div>
+                </div>
+                 <div class="gallery-item" data-category="mammals">
+                    <img src="black panther.jpg" alt="panther">
+                    <div class="gallery-caption">Bengal Tiger in Forest Habitat</div>
+                </div>
+                 <div class="gallery-item" data-category="fish">
+                    <img src="angelfishpic.jpeg" alt="fish">
+                    <div class="gallery-caption">Bengal Tiger in Forest Habitat</div>
+                </div>
+                 <div class="gallery-item" data-category="bird">
+                    <img src="Scarlet Macaw.jpg" alt="bird">
+                    <div class="gallery-caption">Bengal Tiger in Forest Habitat</div>
+                </div>
+                 <div class="gallery-item" data-category="mammals">
+                    <img src="pandapic.jpg" alt="panda">
+                    <div class="gallery-caption">Bengal Tiger in Forest Habitat</div>
+                </div>
+                 <div class="gallery-item" data-category="reptile">
+                    <img src="Thornydevillizard.jpeg" alt="lizard">
+                    <div class="gallery-caption">Bengal Tiger in Forest Habitat</div>
+                </div>
+                 <div class="gallery-item" data-category="fish">
+                    <img src="pinkoctopus.jpg" alt="fish">
+                    <div class="gallery-caption">Bengal Tiger in Forest Habitat</div>
+                </div>
+                 <div class="gallery-item" data-category="bird">
+                    <img src="Rufous Hornbill.jpg" alt="bird">
+                    <div class="gallery-caption">Bengal Tiger in Forest Habitat</div>
+                </div>
+                 <div class="gallery-item" data-category="mammals">
+                    <img src="cave bear.jpg" alt="bear">
+                    <div class="gallery-caption">Bengal Tiger in Forest Habitat</div>
+                </div>
+                 <div class="gallery-item" data-category="reptile">
+                    <img src="turtlepic.jpg" alt="turtle">
+                    <div class="gallery-caption">Bengal Tiger in Forest Habitat</div>
+                </div>
+                 <div class="gallery-item" data-category="fish">
+                    <img src="pinkbettafish.jpeg" alt="fish">
+                    <div class="gallery-caption">Bengal Tiger in Forest Habitat</div>
+                </div>
+                 <div class="gallery-item" data-category="mammals">
+                    <img src="japanese macaque.jpg" alt="macaque">
+                    <div class="gallery-caption">Bengal Tiger in Forest Habitat</div>
+                </div>
+                 <div class="gallery-item" data-category="bird">
+                    <img src="Grey Crowned Crane.jpg" alt="bird">
+                    <div class="gallery-caption">Bengal Tiger in Forest Habitat</div>
+                </div>
+                 <div class="gallery-item" data-category="mammals">
+                    <img src="australian koala.jpg" alt="koala">
+                    <div class="gallery-caption">Bengal Tiger in Forest Habitat</div>
+                </div>
+                 <div class="gallery-item" data-category="fish">
+                    <img src="fishpic.jpg" alt="fish">
+                    <div class="gallery-caption">Bengal Tiger in Forest Habitat</div>
+                </div>
+                 <div class="gallery-item" data-category="reptile">
+                    <img src="pythonpic.jpg" alt="reptile">
+                    <div class="gallery-caption">Bengal Tiger in Forest Habitat</div>
+                </div>
+                 <div class="gallery-item" data-category="mammals">
+                    <img src="Sumatran orangutan.jpg" alt="orangutan">
+                    <div class="gallery-caption">Bengal Tiger in Forest Habitat</div>
+                </div>
+                 <div class="gallery-item" data-category="bird">
+                    <img src="flamingopic.jpg" alt="bird">
+                    <div class="gallery-caption">Bengal Tiger in Forest Habitat</div>
+                </div>
+                 <div class="gallery-item" data-category="fish">
+                    <img src="blackmollyfish.jpeg" alt="fish">
+                    <div class="gallery-caption">Bengal Tiger in Forest Habitat</div>
+                </div>
+                 <div class="gallery-item" data-category="mammals">
+                    <img src="south american sloth.jpg" alt="sloth">
+                    <div class="gallery-caption">Bengal Tiger in Forest Habitat</div>
+                </div>
+            </div>
+
+            <div class="photo-contest">
+                <div class="contest-content">
+                    <h3>Annual Wildlife Photo Contest</h3>
+                    <p>Submit your best zoo photos for a chance to win prizes and have your work featured in our gallery!</p>
+                    <p>Categories include: Animal Portraits, Action Shots, Habitat Scenes, and Visitor Experiences.</p>
+                    <a href="events.html" class="btn">Enter Contest</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal for image viewing -->
+    <div class="modal" id="imageModal">
+        <span class="close-modal" id="closeModal">&times;</span>
+        <img class="modal-content" id="modalImage">
+        <div class="modal-caption" id="modalCaption"></div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Central Zoo</h3>
+                    <p>Dedicated to wildlife conservation, education, and providing exceptional experiences for our visitors since 1980.</p>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/CentralParkZoo" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://x.com/centralparkzoo/status/1842219649036951980" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/centralparkzoo/" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/results?search_query=central+zoo" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="animals.html">Animals</a></li>
+                        <li><a href="safari.html">Safari</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Visitor Information</h3>
+                    <ul>
+                        <li><a href="timings.html">Hours & Tickets</a></li>
+                        <li><a href="events.html">Events</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="contact.html">Feedback</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe for gallery updates and photo contest announcements.</p>
+                    <form id="newsletterForm">
+                        <div class="form-group">
+                            <input type="email" placeholder="Your Email Address" required>
+                        </div>
+                        <button type="submit" class="btn">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Central Zoo. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+    <script>
+        function searching() 
+        {
+          var keyword = document.getElementById('text').value;
+          
+          if (keyword === 'home')
+           {
+            window.location.href = "index.html";
+          } 
+          else if (keyword === 'about' )
+           {
+            window.location.href = "about.html";
+          }
+          else if (keyword === 'animals' )
+           {
+            window.location.href = "animals.html";
+          } 
+          else if (keyword === 'safari') 
+          {
+            window.location.href = "safari.html";
+          } 
+          else if (keyword === 'gallery') 
+          {
+            window.location.href = "gallery.html";
+          } 
+          else if (keyword === 'events') 
+          {
+            window.location.href = "events.html";
+          } 
+          else if (keyword === 'timings') 
+          {
+            window.location.href = "timings.html";
+          }
+          else if (keyword === 'contact') 
+          {
+            window.location.href = "contact.html";
+          }  
+          else 
+          {
+            alert("No match found!");
+          }
+        }
+    
+        </script>
+</body>
+</html>

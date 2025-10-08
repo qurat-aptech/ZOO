@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hours & Admission - Central Zoo</title>
+    <link rel="shortcut icon" href="Images/zoologo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #2E8B57;
+            --dark-green: #1A535C;
+            --light-green: #8FC93A;
+            --neutral-tan: #F3E9D2;
+            --neutral-brown: #7D4E57;
+            --white: #FFFFFF;
+            --light-gray: #F5F5F5;
+            --dark-gray: #333333;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            background-color: var(--white);
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            color: var(--dark-green);
+            margin-bottom: 1rem;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 50px;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .logo-text {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.7rem;
+            color: var(--primary-green);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark-gray);
+            font-weight: 500;
+            font-size: 1rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary-green);
+        }
+        
+        nav ul li a.active {
+            color: var(--primary-green);
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-green);
+            transition: width 0.3s;
+        }
+        
+        nav ul li a:hover::after,
+        nav ul li a.active::after {
+            width: 100%;
+        }
+
+        /* Search Bar Styles */
+        .search-container {
+            display: flex;
+            align-items: center;
+            background: var(--light-gray);
+            border-radius: 30px;
+            padding: 5px 15px;
+            margin-left: 20px;
+        }
+        
+        .search-container input {
+            border: none;
+            background: transparent;
+            padding: 8px 0;
+            width: 180px;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 0.9rem;
+            outline: none;
+        }
+        
+        .search-container button {
+            background: transparent;
+            border: none;
+            color: var(--primary-green);
+            cursor: pointer;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+        
+        .search-container button:hover {
+            color: var(--dark-green);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            color: var(--primary-green);
+            cursor: pointer;
+        }
+        
+        /* Page Content */
+        .page-content {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary-green);
+        }
+        
+        /* Video Sections */
+        .video-half {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        
+        .video-container {
+            flex: 1;
+            min-width: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .video-container video {
+            /* width: 100%; */
+            display: block;
+            height: 400px;
+        }
+        
+        .video-content {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        /* Timings Container */
+        .timings-container {
+            background-color: var(--light-gray);
+            padding: 40px;
+            border-radius: 10px;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+        
+        .timing-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .timing-item:last-child {
+            border-bottom: none;
+        }
+        
+        .timing-note {
+            background: var(--white);
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            font-style: italic;
+            border-left: 4px solid var(--primary-green);
+        }
+        
+        /* Seasonal Hours */
+        .seasonal-hours {
+            margin: 60px 0;
+        }
+        
+        .seasonal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .season-card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .season-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .season-card i {
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            margin-bottom: 15px;
+        }
+        
+        .season-card h4 {
+            margin-bottom: 10px;
+            color: var(--dark-green);
+        }
+        
+        /* Ticket Information */
+        .ticket-info {
+            margin: 60px 0;
+        }
+        
+        .ticket-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 30px;
+        }
+        
+        .ticket-category {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .ticket-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .ticket-item:last-child {
+            border-bottom: none;
+        }
+        
+        /* Membership Info */
+        .membership-info {
+            margin: 60px 0;
+        }
+        
+        .membership-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .membership-card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            position: relative;
+            transition: transform 0.3s;
+        }
+        
+        .membership-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .membership-card.featured {
+            border: 2px solid var(--primary-green);
+            transform: scale(1.05);
+        }
+        
+        .popular-badge {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary-green);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .price {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-green);
+            margin: 15px 0;
+        }
+        
+        .membership-card ul {
+            text-align: left;
+            margin: 20px 0;
+            list-style: none;
+        }
+        
+        .membership-card ul li {
+            padding: 5px 0;
+            position: relative;
+            padding-left: 25px;
+        }
+        
+        .membership-card ul li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary-green);
+            font-weight: bold;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--primary-green);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid var(--primary-green);
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: transparent;
+            color: var(--primary-green);
+        }
+        
+        /* Planning Tips */
+        .planning-tips {
+            margin: 60px 0;
+        }
+        
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .tip-card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .tip-card i {
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            margin-bottom: 15px;
+        }
+        
+        .tip-card h4 {
+            margin-bottom: 10px;
+            color: var(--dark-green);
+        }
+        
+        /* Online Booking */
+        .online-booking {
+            background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+            color: white;
+            padding: 60px 40px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        .booking-content h3 {
+            color: white;
+            margin-bottom: 15px;
+        }
+        
+        .btn-large {
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            background: white;
+            color: var(--primary-green);
+            margin-top: 20px;
+        }
+        
+        .btn-large:hover {
+            background: var(--light-gray);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-green);
+            color: var(--white);
+            padding: 60px 0 20px;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            color: var(--white);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--light-green);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: var(--light-gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--light-green);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--light-green);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 15px 20px;
+            }
+            
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            nav ul li {
+                margin: 10px 0;
+                margin-left: 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .footer-column {
+                flex: 100%;
+            }
+            
+            .video-half {
+                flex-direction: column;
+            }
+            
+            .membership-card.featured {
+                transform: scale(1);
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .timings-container {
+                padding: 20px;
+            }
+            
+            .online-booking {
+                padding: 40px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <a href="index.html"><img src="zoologo.png" alt="Central Zoo Logo" style="width: 100px; height: 100px;"></a>
+                <span class="logo-text">Central Zoo</span>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About Us</a></li>
+                    <li><a href="animals.html" class="nav-link">Animals</a></li>
+                    <li><a href="safari.html" class="nav-link">Safari</a></li>
+                    <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                    <li><a href="events.html" class="nav-link">Events</a></li>
+                    <li><a href="timings.html" class="nav-link active">Timings</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li>
+                        <div class="search-container">
+                            <input type="text" placeholder="Search..." id="text">
+                            <button type="submit"><i class="fas fa-search" onclick="searching()"></i></button>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-content">
+        <div class="container">
+            <div class="section-title">
+                <h2>Hours & Admission</h2>
+                <p>Plan your visit to Central Zoo with our complete schedule and pricing information</p>
+            </div>
+            
+            <div class="video-half">
+                <div class="video-content">
+                    <h3>Plan Your Visit</h3>
+                    <p>Watch this video to get tips for making the most of your day at Central Zoo. Learn about the best times to visit, must-see exhibits, and how to navigate our 33-acre facility.</p>
+                    <p>We've included information about dining options, accessibility services, and special amenities to ensure your visit is comfortable and enjoyable for the whole family.</p>
+                    <div class="visit-tips">
+                        <h4>Pro Tips:</h4>
+                        <ul>
+                            <li>Mornings are best for animal activity</li>
+                            <li>Weekdays are less crowded than weekends</li>
+                            <li>Download our mobile app for interactive maps</li>
+                            <li>Check weather forecasts before your visit</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="video-container">
+                    <video autoplay muted loop>
+                        <source src="animalsvideo4.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+            </div>
+
+            <div class="timings-container">
+                <h3>Regular Operating Hours</h3>
+                <div class="timing-item">
+                    <span>Monday - Friday</span>
+                    <span>9:00 AM - 5:00 PM</span>
+                </div>
+                <div class="timing-item">
+                    <span>Saturday</span>
+                    <span>9:00 AM - 6:00 PM</span>
+                </div>
+                <div class="timing-item">
+                    <span>Sunday</span>
+                    <span>9:00 AM - 6:00 PM</span>
+                </div>
+                <div class="timing-item">
+                    <span>Public Holidays</span>
+                    <span>9:00 AM - 4:00 PM</span>
+                </div>
+                <div class="timing-note">
+                    <p><strong>Note:</strong> Last admission is one hour before closing. Some animal exhibits may close earlier.</p>
+                </div>
+            </div>
+
+            <div class="seasonal-hours">
+                <h3>Seasonal Variations</h3>
+                <div class="seasonal-grid">
+                    <div class="season-card">
+                        <i class="fas fa-sun"></i>
+                        <h4>Summer Hours</h4>
+                        <p>(June - August)</p>
+                        <p>Open until 7:00 PM on weekends</p>
+                        <p>Extended evening hours for special events</p>
+                    </div>
+                    <div class="season-card">
+                        <i class="fas fa-leaf"></i>
+                        <h4>Spring/Fall Hours</h4>
+                        <p>(March-May, September-November)</p>
+                        <p>Standard operating hours apply</p>
+                        <p>Special educational programs available</p>
+                    </div>
+                    <div class="season-card">
+                        <i class="fas fa-snowflake"></i>
+                        <h4>Winter Hours</h4>
+                        <p>(December - February)</p>
+                        <p>Open until 4:30 PM daily</p>
+                        <p>Indoor exhibits remain fully accessible</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ticket-info">
+                <h3>Admission Prices</h3>
+                <div class="ticket-grid">
+                    <div class="ticket-category">
+                        <h4>General Admission</h4>
+                        <div class="ticket-item">
+                            <span>Adults (13-64)</span>
+                            <span>$24.99</span>
+                        </div>
+                        <div class="ticket-item">
+                            <span>Children (3-12)</span>
+                            <span>$16.99</span>
+                        </div>
+                        <div class="ticket-item">
+                            <span>Seniors (65+)</span>
+                            <span>$19.99</span>
+                        </div>
+                        <div class="ticket-item">
+                            <span>Children under 3</span>
+                            <span>Free</span>
+                        </div>
+                    </div>
+                    
+                    <div class="ticket-category">
+                        <h4>Special Packages</h4>
+                        <div class="ticket-item">
+                            <span>Family Pack (2 adults + 2 children)</span>
+                            <span>$75.00</span>
+                        </div>
+                        <div class="ticket-item">
+                            <span>Safari Experience Add-on</span>
+                            <span>$15.00 per person</span>
+                        </div>
+                        <div class="ticket-item">
+                            <span>Behind-the-Scenes Tour</span>
+                            <span>$25.00 per person</span>
+                        </div>
+                        <div class="ticket-item">
+                            <span>Annual Membership</span>
+                            <span>Starting at $99.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="membership-info">
+                <h3>Membership Benefits</h3>
+                <div class="membership-cards">
+                    <div class="membership-card">
+                        <h4>Individual</h4>
+                        <div class="price">$99/year</div>
+                        <ul>
+                            <li>Unlimited zoo admission</li>
+                            <li>10% discount at gift shops</li>
+                            <li>Subscription to Zoo Magazine</li>
+                            <li>Early access to special events</li>
+                        </ul>
+                        <a href="contact.html" class="btn">Join Now</a>
+                    </div>
+                    <div class="membership-card featured">
+                        <div class="popular-badge">Most Popular</div>
+                        <h4>Family</h4>
+                        <div class="price">$149/year</div>
+                        <ul>
+                            <li>Admission for 2 adults + 4 children</li>
+                            <li>15% discount at gift shops & cafes</li>
+                            <li>Free parking</li>
+                            <li>Exclusive member events</li>
+                            <li>Guest passes (2 per year)</li>
+                        </ul>
+                        <a href="contact.html" class="btn">Join Now</a>
+                    </div>
+                    <div class="membership-card">
+                        <h4>Premium</h4>
+                        <div class="price">$249/year</div>
+                        <ul>
+                            <li>All Family benefits</li>
+                            <li>Unlimited guest passes</li>
+                            <li>Behind-the-scenes tours (4/year)</li>
+                            <li>Reciprocal benefits at partner zoos</li>
+                            <li>VIP event invitations</li>
+                        </ul>
+                        <a href="contact.html" class="btn">Join Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="planning-tips">
+                <h3>Planning Your Visit</h3>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <i class="fas fa-utensils"></i>
+                        <h4>Dining Options</h4>
+                        <p>We offer multiple dining options including the Savannah Cafe, Rainforest Restaurant, and several snack kiosks throughout the zoo.</p>
+                    </div>
+                    <div class="tip-card">
+                        <i class="fas fa-parking"></i>
+                        <h4>Parking Information</h4>
+                        <p>Ample parking available for $8 per vehicle. Members park for free. Accessible parking spaces are located near the entrance.</p>
+                    </div>
+                    <div class="tip-card">
+                        <i class="fas fa-baby-carriage"></i>
+                        <h4>Family Amenities</h4>
+                        <p>Stroller rentals, family restrooms, nursing rooms, and baby changing facilities are available throughout the zoo.</p>
+                    </div>
+                    <div class="tip-card">
+                        <i class="fas fa-universal-access"></i>
+                        <h4>Accessibility</h4>
+                        <p>The zoo is fully accessible with wheelchair rentals, accessible pathways, and sensory-friendly resources available.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="online-booking">
+                <div class="booking-content">
+                    <h3>Book Your Tickets Online</h3>
+                    <p>Skip the lines and guarantee your entry by booking tickets in advance. Online booking available up to 90 days in advance.</p>
+                    <a href="safari.html" class="btn btn-large">Book Tickets Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Central Zoo</h3>
+                    <p>Dedicated to wildlife conservation, education, and providing exceptional experiences for our visitors since 1980.</p>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/CentralParkZoo" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://x.com/centralparkzoo/status/1842219649036951980" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/centralparkzoo/" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/results?search_query=central+zoo" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="animals.html">Animals</a></li>
+                        <li><a href="safari.html">Safari</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Visitor Information</h3>
+                    <ul>
+                        <li><a href="timings.html">Hours & Tickets</a></li>
+                        <li><a href="events.html">Events</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="contact.html">Feedback</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe for special offers and event updates.</p>
+                    <form id="newsletterForm">
+                        <div class="form-group">
+                            <input type="email" placeholder="Your Email Address" required>
+                        </div>
+                        <button type="submit" class="btn">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Central Zoo. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navMenu = document.getElementById('navMenu');
+        
+        if (mobileMenuBtn && navMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                navMenu.classList.toggle('show');
+            });
+        }
+
+        // Newsletter Form
+        const newsletterForm = document.getElementById('newsletterForm');
+        if (newsletterForm) {
+            newsletterForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = newsletterForm.querySelector('input[type="email"]').value;
+                if (email) {
+                    alert(`Thank you for subscribing with ${email}! You'll receive our newsletter soon.`);
+                    newsletterForm.reset();
+                }
+            });
+        }
+
+        // Membership buttons
+        const membershipButtons = document.querySelectorAll('.membership-card .btn');
+        membershipButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                const membershipType = e.target.closest('.membership-card').querySelector('h4').textContent;
+                alert(`Thank you for your interest in our ${membershipType} membership! You will be redirected to our secure payment portal.`);
+            });
+        });
+
+        // Online booking button
+        const bookingButton = document.querySelector('.online-booking .btn');
+        if (bookingButton) {
+            bookingButton.addEventListener('click', (e) => {
+                e.preventDefault();
+                alert('You will be redirected to our secure online booking system.');
+            });
+        }
+    </script> -->
+
+    <script>
+        function searching() 
+        {
+          var keyword = document.getElementById('text').value;
+          
+          if (keyword === 'home')
+           {
+            window.location.href = "index.html";
+          } 
+          else if (keyword === 'about' )
+           {
+            window.location.href = "about.html";
+          }
+          else if (keyword === 'animals' )
+           {
+            window.location.href = "animals.html";
+          } 
+          else if (keyword === 'safari') 
+          {
+            window.location.href = "safari.html";
+          } 
+          else if (keyword === 'gallery') 
+          {
+            window.location.href = "gallery.html";
+          } 
+          else if (keyword === 'events') 
+          {
+            window.location.href = "events.html";
+          } 
+          else if (keyword === 'timings') 
+          {
+            window.location.href = "timings.html";
+          }
+          else if (keyword === 'contact') 
+          {
+            window.location.href = "contact.html";
+          }  
+          else 
+          {
+            alert("No match found!");
+          }
+        }
+    
+        </script>
+</body>
+</html>

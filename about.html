@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Central Zoo</title>
+    <link rel="shortcut icon" href="Images/zoologo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <a href="index.html"><img src="zoologo.png" alt="Central Zoo Logo" style="width: 100px; height: 100px;"></a>
+                <span class="logo-text">Central Zoo</span>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link active">About Us</a></li>
+                    <li><a href="animals.html" class="nav-link">Animals</a></li>
+                    <li><a href="safari.html" class="nav-link">Safari</a></li>
+                    <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                    <li><a href="events.html" class="nav-link">Events</a></li>
+                    <li><a href="timings.html" class="nav-link">Timings</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li>
+                        <div class="search-container">
+                            <input type="text" placeholder="Search..." id="text">
+                            <button type="submit"><i class="fas fa-search" onclick="searching()"></i></button>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Content -->
+    <section class="page-content">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Central Zoo</h2>
+            </div>
+            
+            <!-- Video Section -->
+            <div class="video-half">
+                <div class="video-container">
+                    <video muted loop autoplay>
+                        <source src="animalsvideo1.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <div class="video-content">
+                    <h3>Our Story Since 1980</h3>
+                    <p>Central Zoo was founded in 1980 with a mission to provide a safe haven for wildlife and educate the public about conservation. Watch our story and see how we've grown over the decades.</p>
+                    <p>This video features interviews with our founders, highlights from our expansion in 2000, and showcases our 33-acre facility that houses over 500 animals from around the world.</p>
+                </div>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Our History</h3>
+                    <p>Central Zoo was founded in 1980 with a mission to provide a safe haven for wildlife and educate the public about conservation. What started as a small collection of local species has grown into a 33-acre facility housing over 500 animals from around the world.</p>
+                    <p>In 2000, we underwent a major expansion, adding new habitats, a state-of-the-art veterinary facility, and the African Savannah exhibit. Today, we continue to evolve while staying true to our original mission of animal welfare, education, and conservation.</p>
+                </div>
+                <div class="about-image">
+                    <img src="parkpic.jpeg" alt="Central Zoo History">
+                </div>
+            </div>
+            <div class="mission-vision">
+                <h3>Our Mission & Vision</h3>
+                <p>At Central Zoo, our mission is to inspire conservation of wildlife and wild places by providing excellent care for our animals, creating exceptional experiences for our visitors, and serving as a leader in conservation education and action.</p>
+                <p>Our vision is a world where wildlife thrives and people develop a lifelong connection to nature. We believe that by bringing people and animals together, we can foster appreciation for wildlife and inspire action to protect natural habitats.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Central Zoo</h3>
+                    <p>Dedicated to wildlife conservation, education, and providing exceptional experiences for our visitors since 1980.</p>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/CentralParkZoo" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://x.com/centralparkzoo/status/1842219649036951980" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/centralparkzoo/" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/results?search_query=central+zoo" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="animals.html">Animals</a></li>
+                        <li><a href="safari.html">Safari</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Visitor Information</h3>
+                    <ul>
+                        <li><a href="timings.html">Hours & Tickets</a></li>
+                        <li><a href="events.html">Events</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="contact.html">Feedback</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to our newsletter for updates on events, new animals, and special offers.</p>
+                    <form id="newsletterForm">
+                        <div class="form-group">
+                            <input type="email" placeholder="Your Email Address" required>
+                        </div>
+                        <button type="submit" class="btn">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Central Zoo. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function searching() 
+        {
+          var keyword = document.getElementById('text').value;
+          
+          if (keyword === 'home')
+           {
+            window.location.href = "index.html";
+          } 
+          else if (keyword === 'about' )
+           {
+            window.location.href = "about.html";
+          }
+          else if (keyword === 'animals' )
+           {
+            window.location.href = "animals.html";
+          } 
+          else if (keyword === 'safari') 
+          {
+            window.location.href = "safari.html";
+          } 
+          else if (keyword === 'gallery') 
+          {
+            window.location.href = "gallery.html";
+          } 
+          else if (keyword === 'events') 
+          {
+            window.location.href = "events.html";
+          } 
+          else if (keyword === 'timings') 
+          {
+            window.location.href = "timings.html";
+          }
+          else if (keyword === 'contact') 
+          {
+            window.location.href = "contact.html";
+          }  
+          else 
+          {
+            alert("No match found!");
+          }
+        }
+    
+        </script>
+</body>
+</html>

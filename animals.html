@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Animals - Central Zoo</title>
+    <link rel="shortcut icon" href="Images/zoologo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #2E8B57;
+            --dark-green: #1A535C;
+            --light-green: #8FC93A;
+            --neutral-tan: #F3E9D2;
+            --neutral-brown: #7D4E57;
+            --white: #FFFFFF;
+            --light-gray: #F5F5F5;
+            --dark-gray: #333333;
+            --gold: #FFD700;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            color: var(--dark-green);
+            margin-bottom: 1rem;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        header.scrolled {
+            padding: 5px 0;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 50px;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .logo-text {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.7rem;
+            color: var(--primary-green);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark-gray);
+            font-weight: 500;
+            font-size: 1rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary-green);
+        }
+        
+        nav ul li a.active {
+            color: var(--primary-green);
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-green);
+            transition: width 0.3s;
+        }
+        
+        nav ul li a:hover::after,
+        nav ul li a.active::after {
+            width: 100%;
+        }
+
+        /* Search Bar Styles */
+        .search-container {
+            display: flex;
+            align-items: center;
+            background: var(--light-gray);
+            border-radius: 30px;
+            padding: 5px 15px;
+            margin-left: 20px;
+        }
+        
+        .search-container input {
+            border: none;
+            background: transparent;
+            padding: 8px 0;
+            width: 180px;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 0.9rem;
+            outline: none;
+        }
+        
+        .search-container button {
+            background: transparent;
+            border: none;
+            color: var(--primary-green);
+            cursor: pointer;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+        
+        .search-container button:hover {
+            color: var(--dark-green);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            color: var(--primary-green);
+            cursor: pointer;
+        }
+        
+        /* Animal Hero Section */
+        .animal-hero {
+            background-size: cover;
+            background-position: center;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 60px;
+        }
+        
+        .animal-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.5) 100%);
+        }
+        
+        .animal-hero video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+        
+        .animal-hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .animal-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+            animation: fadeInDown 1s ease;
+        }
+        
+        .animal-hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--primary-green);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid var(--primary-green);
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .btn:hover {
+            background-color: transparent;
+            color: var(--white);
+            border-color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: var(--white);
+            border-color: var(--white);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary-green);
+            border-color: var(--primary-green);
+        }
+        
+        /* Animal Categories */
+        .animal-categories {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: var(--light-gray);
+            border-radius: 15px;
+        }
+        
+        .category-btn {
+            padding: 12px 25px;
+            background-color: var(--white);
+            border: 2px solid var(--primary-green);
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .category-btn.active {
+            background-color: var(--primary-green);
+            color: var(--white);
+        }
+        
+        .category-btn:hover:not(.active) {
+            background-color: var(--light-green);
+            color: var(--white);
+        }
+        
+        /* Animal Grid */
+        .animal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .animal-card {
+            background-color: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+        
+        .animal-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .animal-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .animal-card:hover img {
+            transform: scale(1.05);
+        }
+        
+        .animal-card-content {
+            padding: 20px;
+        }
+        
+        .animal-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--dark-green);
+        }
+        
+        .animal-card p {
+            color: var(--dark-gray);
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .animal-status {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary-green);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        /* Section Title */
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-green);
+        }
+        
+        /* Conservation Section */
+        .conservation-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--dark-green), var(--primary-green));
+            color: var(--white);
+            text-align: center;
+        }
+        
+        .conservation-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .conservation-content h2 {
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-green);
+            color: var(--white);
+            padding: 60px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            color: var(--white);
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--light-green);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: var(--light-gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--light-green);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--light-green);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+        
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .animal-hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 10px 20px;
+            }
+            
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                z-index: 1000;
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            nav ul li {
+                margin: 10px 0;
+                margin-left: 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .animal-hero {
+                height: 60vh;
+            }
+            
+            .animal-hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .animal-hero p {
+                font-size: 1.1rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 250px;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .animal-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .animal-hero {
+                height: 50vh;
+            }
+            
+            .animal-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .animal-categories {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .category-btn {
+                width: 100%;
+                max-width: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <a href="index.html"><img src="zoologo.png" alt="Central Zoo Logo" style="width: 100px; height: 100px;"></a>
+                <span class="logo-text">Central Zoo</span>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About Us</a></li>
+                    <li><a href="animals.html" class="nav-link active">Animals</a></li>
+                    <li><a href="safari.html" class="nav-link">Safari</a></li>
+                    <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                    <li><a href="events.html" class="nav-link">Events</a></li>
+                    <li><a href="timings.html" class="nav-link">Timings</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li>
+                        <div class="search-container">
+                            <input type="text" placeholder="Search..." id="text">
+                            <button type="submit"><i class="fas fa-search" onclick="searching()"></i></button>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Single Hero Section with Dynamic Video -->
+    <section class="animal-hero" id="animal-hero">
+        <video src="giraffevideo.mp4" id="hero-video" autoplay muted loop playsinline>
+            <source type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="animal-hero-content">
+            <h1 id="hero-title">Discover Our Animal Kingdom</h1>
+            <p id="hero-description">Explore over 500 species from around the world in naturalistic habitats designed for their wellbeing</p>
+            <div class="hero-buttons">
+                <a href="#animal-grid" class="btn">Meet Our Animals</a>
+                <a href="safari.html" class="btn btn-outline">Book Safari Tour</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="section-title">
+            <h2>Our Animal Collection</h2>
+            <p>From majestic mammals to colorful birds and fascinating reptiles, discover the diversity of wildlife at Central Zoo</p>
+        </div>
+
+        <div class="animal-categories">
+            <button class="category-btn active" data-category="all" data-video="https://player.vimeo.com/external/370331492.sd.mp4?s=4a5abf1d3f8e2b0c39fb3bea87f4d2d274635cf2&profile_id=139&oauth2_token_id=57447761" data-title="Discover Our Animal Kingdom" data-description="Explore over 500 species from around the world in naturalistic habitats designed for their wellbeing">All Animals</button>
+            
+            <button class="category-btn" data-category="birds" data-video="https://player.vimeo.com/external/457162690.sd.mp4?s=8db8c3ee1d940b768d35b2b5c2d1d691b2b45c0b&profile_id=139&oauth2_token_id=57447761" data-title="Majestic Birds of Central Zoo" data-description="From colorful parrots to majestic eagles, discover our diverse avian collection">Birds</button>
+            
+            <button class="category-btn" data-category="land" data-video="https://player.vimeo.com/external/328143060.sd.mp4?s=afa474aea6d3f645c5f89d2e815d2e9b8d3b69b0&profile_id=139&oauth2_token_id=57447761" data-title="Land Animals Adventure" data-description="Explore the fascinating world of mammals, reptiles, and other terrestrial creatures">Land Animals</button>
+            
+            <button class="category-btn" data-category="water" data-video="https://player.vimeo.com/external/370331492.sd.mp4?s=4a5abf1d3f8e2b0c39fb3bea87f4d2d274635cf2&profile_id=139&oauth2_token_id=57447761" data-title="Aquatic Wonders" data-description="Dive into the mesmerizing world of marine life and freshwater species">Water Animals</button>
+            
+            <button class="category-btn" data-category="reptiles" data-video="https://player.vimeo.com/external/370331492.sd.mp4?s=4a5abf1d3f8e2b0c39fb3bea87f4d2d274635cf2&profile_id=139&oauth2_token_id=57447761" data-title="Fascinating Reptiles" data-description="Discover our collection of snakes, lizards, turtles, and other remarkable reptiles">Reptiles</button>
+        </div>
+
+        <div class="animal-grid" id="animal-grid">
+            <!-- All Animals will be shown by default -->
+            <div class="animal-card" data-category="land">
+                <div class="animal-status">Popular</div>
+                <img src="lionpic.jpeg" alt="Lion">
+                <div class="animal-card-content">
+                    <h3>African Lion</h3>
+                    <p><strong>Classification:</strong> Mammal</p>
+                    <p><strong>Habitat:</strong> Savanna</p>
+                    <p><strong>Conservation Status:</strong> Vulnerable</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="birds">
+                <img src="https://images.unsplash.com/photo-1551085254-e96b210db58a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=930&q=80" alt="Peacock">
+                <div class="animal-card-content">
+                    <h3>Indian Peafowl</h3>
+                    <p><strong>Classification:</strong> Bird</p>
+                    <p><strong>Habitat:</strong> Forest</p>
+                    <p><strong>Conservation Status:</strong> Least Concern</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="water">
+                <div class="animal-status">New</div>
+                <img src="penguinpic2.jpg" alt="Penguin">
+                <div class="animal-card-content">
+                    <h3>Emperor Penguin</h3>
+                    <p><strong>Classification:</strong> Bird</p>
+                    <p><strong>Habitat:</strong> Antarctic</p>
+                    <p><strong>Conservation Status:</strong> Near Threatened</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="land">
+                <img src="elephantpic2.jpeg" alt="Elephant">
+                <div class="animal-card-content">
+                    <h3>African Elephant</h3>
+                    <p><strong>Classification:</strong> Mammal</p>
+                    <p><strong>Habitat:</strong> Savanna</p>
+                    <p><strong>Conservation Status:</strong> Endangered</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="water">
+                <img src="doplphinpic.jpg" alt="Dolphin">
+                <div class="animal-card-content">
+                    <h3>Bottlenose Dolphin</h3>
+                    <p><strong>Classification:</strong> Mammal</p>
+                    <p><strong>Habitat:</strong> Ocean</p>
+                    <p><strong>Conservation Status:</strong> Least Concern</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="birds">
+                <img src="eaglepic.jpg" alt="eagle">
+                <div class="animal-card-content">
+                    <h3>Bald Eagle</h3>
+                    <p><strong>Classification:</strong> Bird</p>
+                    <p><strong>Habitat:</strong> Mountains</p>
+                    <p><strong>Conservation Status:</strong> Least Concern</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="land">
+                <img src="tigerpic.jpg" alt="Tiger">
+                <div class="animal-card-content">
+                    <h3>Bengal Tiger</h3>
+                    <p><strong>Classification:</strong> Mammal</p>
+                    <p><strong>Habitat:</strong> Forest</p>
+                    <p><strong>Conservation Status:</strong> Endangered</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="birds">
+                <img src="flamingopic2.jpg" alt="Flamingo">
+                <div class="animal-card-content">
+                    <h3>Greater Flamingo</h3>
+                    <p><strong>Classification:</strong> Bird</p>
+                    <p><strong>Habitat:</strong> Wetlands</p>
+                    <p><strong>Conservation Status:</strong> Least Concern</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="water">
+                <img src="angelfishpic.jpeg" alt="Angel Fish">
+                <div class="animal-card-content">
+                    <h3>Angelfish</h3>
+                    <p><strong>Classification:</strong> Fish</p>
+                    <p><strong>Habitat:</strong> Ocean</p>
+                    <p><strong>Conservation Status:</strong> Least Concern</p>
+                </div>
+            </div>    
+            <div class="animal-card" data-category="land">
+                <img src="red panda.jpg" alt="red panda">
+                <div class="animal-card-content">
+                    <h3>Red Panda</h3>
+                    <p><strong>Classification:</strong> Mammal</p>
+                    <p><strong>Habitat:</strong> Forest</p>
+                    <p><strong>Conservation Status:</strong> Near Threatened</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="water">
+                <img src="fishpic.jpg" alt="fish">
+                <div class="animal-card-content">
+                    <h3>Copperband Butterflyfish</h3>
+                    <p><strong>Classification:</strong> Fish</p>
+                    <p><strong>Habitat:</strong> Ocean</p>
+                    <p><strong>Conservation Status:</strong> Least Concern</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="land">
+                <img src="Tanzanian Zebra.jpg" alt="Zebra">
+                <div class="animal-card-content">
+                    <h3>Hawaian Zebra</h3>
+                    <p><strong>Classification:</strong> Mammal</p>
+                    <p><strong>Habitat:</strong> Savanna</p>
+                    <p><strong>Conservation Status:</strong> Least Concern</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="birds">
+                <img src="Lesser Bird-of-Paradise.jpg" alt="lesser">
+                <div class="animal-card-content">
+                    <h3>Lesser Bird-of-Paradise</h3>
+                    <p><strong>Classification:</strong> Bird</p>
+                    <p><strong>Habitat:</strong> Tropical Forest</p>
+                    <p><strong>Conservation Status:</strong> Least Concern</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="reptiles">
+                <div class="animal-status">Featured</div>
+                <img src="chameleonpic2.jpg" alt="Chameleon">
+                <div class="animal-card-content">
+                    <h3>Panther Chameleon</h3>
+                    <p><strong>Classification:</strong> Reptile</p>
+                    <p><strong>Habitat:</strong> Tropical Forest</p>
+                    <p><strong>Conservation Status:</strong> Least Concern</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="land">
+                <img src="kangaroopic.jpg" alt="kangaroo">
+                <div class="animal-card-content">
+                    <h3>Australian Kangaroo</h3>
+                    <p><strong>Classification:</strong> Mammal</p>
+                    <p><strong>Habitat:</strong> Grassland</p>
+                    <p><strong>Conservation Status:</strong> Near Threatened</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="birds">
+                <img src="Victoria crowned pigeon.jpg" alt="pigeon">
+                <div class="animal-card-content">
+                    <h3>Victoria crowned pigeon</h3>
+                    <p><strong>Classification:</strong> Bird</p>
+                    <p><strong>Habitat:</strong> Grasslands</p>
+                    <p><strong>Conservation Status:</strong> Least Concern</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="reptiles">
+                <img src="turtlepic.jpg" alt="Turtle">
+                <div class="animal-card-content">
+                    <h3>Sulcata Tortoise</h3>
+                    <p><strong>Classification:</strong> Reptile</p>
+                    <p><strong>Habitat:</strong> Grasslands</p>
+                    <p><strong>Conservation Status:</strong> Vulnerable</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="water">
+                <img src="pinkbettafish.jpeg" alt="Betta Fish">
+                <div class="animal-card-content">
+                    <h3>Pink Betta Fish</h3>
+                    <p><strong>Classification:</strong> Fish</p>
+                    <p><strong>Habitat:</strong> Ocean</p>
+                    <p><strong>Conservation Status:</strong> Least Concern</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="land">
+                <img src="black panther.jpg" alt="panther">
+                <div class="animal-card-content">
+                    <h3>Black Panther</h3>
+                    <p><strong>Classification:</strong> Mammal</p>
+                    <p><strong>Habitat:</strong> Tropical Forest</p>
+                    <p><strong>Conservation Status:</strong> Endangered</p>
+                </div>
+            </div>
+             <div class="animal-card" data-category="reptiles">
+                <img src="green anole.jpg" alt="anole">
+                <div class="animal-card-content">
+                    <h3>Green Anole</h3>
+                    <p><strong>Classification:</strong> Reptile</p>
+                    <p><strong>Habitat:</strong> Grasslands</p>
+                    <p><strong>Conservation Status:</strong> Vulnerable</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="birds">
+                <img src="Rufous Hornbill.jpg" alt="Rufous Hornbill">
+                <div class="animal-card-content">
+                    <h3>Rufous Hornbill</h3>
+                    <p><strong>Classification:</strong> Bird</p>
+                    <p><strong>Habitat:</strong> Tropical Forest</p>
+                    <p><strong>Conservation Status:</strong> Least Concern</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="reptiles">
+                <img src="pythonpic.jpg" alt="Snake">
+                <div class="animal-card-content">
+                    <h3>Ball Python</h3>
+                    <p><strong>Classification:</strong> Reptile</p>
+                    <p><strong>Habitat:</strong> Grasslands</p>
+                    <p><strong>Conservation Status:</strong> Near Threatened</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="birds">
+                <img src="Golden Pheasant.jpg" alt="Golden Pheasant">
+                <div class="animal-card-content">
+                    <h3>Golden Pheasant</h3>
+                    <p><strong>Classification:</strong> Bird</p>
+                    <p><strong>Habitat:</strong> Tropical Forest</p>
+                    <p><strong>Conservation Status:</strong> Least Concern</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="land">
+                <img src="cave bear.jpg" alt="bear">
+                <div class="animal-card-content">
+                    <h3>Cave Bear</h3>
+                    <p><strong>Classification:</strong> Mammal</p>
+                    <p><strong>Habitat:</strong> Tropical Forest</p>
+                    <p><strong>Conservation Status:</strong> Endangered</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="water">
+                <img src="bettafishpic.jpeg" alt="Betta Fish">
+                <div class="animal-card-content">
+                    <h3>Betta Fish</h3>
+                    <p><strong>Classification:</strong> Fish</p>
+                    <p><strong>Habitat:</strong> Ocean</p>
+                    <p><strong>Conservation Status:</strong> Least Concern</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="reptiles">
+                <img src="greenIguanapic.jpg" alt="Iguana">
+                <div class="animal-card-content">
+                    <h3>Green Iguana</h3>
+                    <p><strong>Classification:</strong> Reptile</p>
+                    <p><strong>Habitat:</strong> Tropical Forest</p>
+                    <p><strong>Conservation Status:</strong> Least Concern</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="birds">
+                <img src="Superb Bird-of-Paradise.jpg" alt="Superb">
+                <div class="animal-card-content">
+                    <h3>Superb Bird-of-Paradise</h3>
+                    <p><strong>Classification:</strong> Bird</p>
+                    <p><strong>Habitat:</strong> Tropical Forest</p>
+                    <p><strong>Conservation Status:</strong> Least Concern</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="land">
+                <img src="African Giraffe.jpg" alt="giraffe">
+                <div class="animal-card-content">
+                    <h3>South African Giraffe</h3>
+                    <p><strong>Classification:</strong> Mammal</p>
+                    <p><strong>Habitat:</strong> Savanna</p>
+                    <p><strong>Conservation Status:</strong> Least Concern</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="reptiles">
+                <div class="animal-status">New</div>
+                <img src="alligatorpic.jpg" alt="Crocodile">
+                <div class="animal-card-content">
+                    <h3>American Alligator</h3>
+                    <p><strong>Classification:</strong> Reptile</p>
+                    <p><strong>Habitat:</strong> Wetlands</p>
+                    <p><strong>Conservation Status:</strong> Near Threatened</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="water">
+                <img src="clownfishpic.jpg" alt="Clown Fish">
+                <div class="animal-card-content">
+                    <h3>Clown Fish</h3>
+                    <p><strong>Classification:</strong> Fish</p>
+                    <p><strong>Habitat:</strong> Ocean</p>
+                    <p><strong>Conservation Status:</strong> Least Concern</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="birds">
+                <img src="Sulphur-crested Cockatoo.jpg" alt="Cockatoo">
+                <div class="animal-card-content">
+                    <h3>Sulphur-crested Cockatoo</h3>
+                    <p><strong>Classification:</strong> Bird</p>
+                    <p><strong>Habitat:</strong> Tropical Forest</p>
+                    <p><strong>Conservation Status:</strong> Least Concern</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="land">
+                <img src="white tiger.jpg" alt="Tiger">
+                <div class="animal-card-content">
+                    <h3>White Tiger</h3>
+                    <p><strong>Classification:</strong> Mammal</p>
+                    <p><strong>Habitat:</strong> Mountain</p>
+                    <p><strong>Conservation Status:</strong> Endangered</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="water">
+                <img src="Mandarinfish.jpeg" alt="Mandarin Fish">
+                <div class="animal-card-content">
+                    <h3>Mandarin Fish</h3>
+                    <p><strong>Classification:</strong> Fish</p>
+                    <p><strong>Habitat:</strong> Ocean</p>
+                    <p><strong>Conservation Status:</strong> Least Concern</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="reptiles">
+                <img src="gecko.jpg" alt="Gecko">
+                <div class="animal-card-content">
+                    <h3>Leopard Gecko</h3>
+                    <p><strong>Classification:</strong> Reptile</p>
+                    <p><strong>Habitat:</strong> Tropical Forest</p>
+                    <p><strong>Conservation Status:</strong> Least Concern</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="birds">
+                <img src="Grey Crowned Crane.jpg" alt="Crane">
+                <div class="animal-card-content">
+                    <h3>Grey Crowned Crane</h3>
+                    <p><strong>Classification:</strong> Bird</p>
+                    <p><strong>Habitat:</strong> Tropical Forest</p>
+                    <p><strong>Conservation Status:</strong> Least Concern</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="land">
+                <img src="japanese macaque.jpg" alt="macaque">
+                <div class="animal-card-content">
+                    <h3>Japanese Macaque</h3>
+                    <p><strong>Classification:</strong> Mammal</p>
+                    <p><strong>Habitat:</strong> Tropical Forest</p>
+                    <p><strong>Conservation Status:</strong> Vunerable</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="reptiles">
+                <img src="poisindartfrog.jpg" alt="Frog">
+                <div class="animal-card-content">
+                    <h3>Poison Dart Frog</h3>
+                    <p><strong>Classification:</strong> Reptile</p>
+                    <p><strong>Habitat:</strong> Desert</p>
+                    <p><strong>Conservation Status:</strong> Least Concern</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="water">
+                <img src="bluetangpic.jpg" alt="Blue Tang Fish">
+                <div class="animal-card-content">
+                    <h3>Blue Tang</h3>
+                    <p><strong>Classification:</strong> Fish</p>
+                    <p><strong>Habitat:</strong> Ocean</p>
+                    <p><strong>Conservation Status:</strong> Least Concern</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="reptiles">
+                <img src="Frilled-Neck Lizard.webp" alt="Lizard">
+                <div class="animal-card-content">
+                    <h3>Frilled-Neck Lizard</h3>
+                    <p><strong>Classification:</strong> Reptile</p>
+                    <p><strong>Habitat:</strong> Desert</p>
+                    <p><strong>Conservation Status:</strong> Near Threatened</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="birds">
+                <img src="Silver Pheasant.jpg" alt="Silver Pheasant">
+                <div class="animal-card-content">
+                    <h3>Silver Pheasant</h3>
+                    <p><strong>Classification:</strong> Bird</p>
+                    <p><strong>Habitat:</strong> Tropical Forest</p>
+                    <p><strong>Conservation Status:</strong> Least Concern</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="land">
+                <img src="south american sloth.jpg" alt="sloth">
+                <div class="animal-card-content">
+                    <h3>South American Sloth</h3>
+                    <p><strong>Classification:</strong> Mammal</p>
+                    <p><strong>Habitat:</strong> Tropical Forest</p>
+                    <p><strong>Conservation Status:</strong> Least Concern</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="reptiles">
+                <img src="tuatarapic.jpeg" alt="Tuatara">
+                <div class="animal-card-content">
+                    <h3>Green Tuatara</h3>
+                    <p><strong>Classification:</strong> Reptile</p>
+                    <p><strong>Habitat:</strong> Grasslands</p>
+                    <p><strong>Conservation Status:</strong> Least Concern</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="water">
+                <img src="seahorse.jpg" alt="Sea Horse">
+                <div class="animal-card-content">
+                    <h3>Sea Horse</h3>
+                    <p><strong>Classification:</strong> Fish</p>
+                    <p><strong>Habitat:</strong> Ocean</p>
+                    <p><strong>Conservation Status:</strong> Least Concern</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="reptiles">
+                <img src="Thornydevillizard.jpeg" alt="Lizard">
+                <div class="animal-card-content">
+                    <h3>Thorny Devil Lizard</h3>
+                    <p><strong>Classification:</strong> Reptile</p>
+                    <p><strong>Habitat:</strong> Desert</p>
+                    <p><strong>Conservation Status:</strong> Vulnerable</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="land">
+                <img src="pandapic.jpg" alt="panda">
+                <div class="animal-card-content">
+                    <h3>Sichuan Panda</h3>
+                    <p><strong>Classification:</strong> Mammal</p>
+                    <p><strong>Habitat:</strong> Grasslands</p>
+                    <p><strong>Conservation Status:</strong> Least Concern</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="birds">
+                <img src="Piebald peacock.jpg" alt="Peacock">
+                <div class="animal-card-content">
+                    <h3>Piebald Peacock</h3>
+                    <p><strong>Classification:</strong> Bird</p>
+                    <p><strong>Habitat:</strong> Grasslands</p>
+                    <p><strong>Conservation Status:</strong> Least Concern</p>
+                </div>
+            </div>
+             <div class="animal-card" data-category="reptiles">
+                <img src="Lacertidae.jpg" alt="Lacertidae">
+                <div class="animal-card-content">
+                    <h3>Black Lacertidae</h3>
+                    <p><strong>Classification:</strong> Reptile</p>
+                    <p><strong>Habitat:</strong> Tropical Forest</p>
+                    <p><strong>Conservation Status:</strong> Vulnerable</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="water">
+                <img src="Flowerhorn Cichlid.jpeg" alt="Flowerhorn Cichlid">
+                <div class="animal-card-content">
+                    <h3>Flowerhorn Cichlid</h3>
+                    <p><strong>Classification:</strong> Fish</p>
+                    <p><strong>Habitat:</strong> Ocean</p>
+                    <p><strong>Conservation Status:</strong> Vulnerable</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="reptiles">
+                <img src="greencobrapic.jpg" alt="Snake">
+                <div class="animal-card-content">
+                    <h3>Green Cobra</h3>
+                    <p><strong>Classification:</strong> Reptile</p>
+                    <p><strong>Habitat:</strong> Tropical Forest</p>
+                    <p><strong>Conservation Status:</strong> Near Threatened</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="land">
+                <img src="Sumatran orangutan.jpg" alt="orangutan">
+                <div class="animal-card-content">
+                    <h3>Sumatran Orangutan</h3>
+                    <p><strong>Classification:</strong> Mammal</p>
+                    <p><strong>Habitat:</strong> Tropical Forest</p>
+                    <p><strong>Conservation Status:</strong> Near Threatened</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="water">
+                <img src="jellyfishpic.jpg" alt="Jelly Fish">
+                <div class="animal-card-content">
+                    <h3>Jelly Fish</h3>
+                    <p><strong>Classification:</strong> Fish</p>
+                    <p><strong>Habitat:</strong> Ocean</p>
+                    <p><strong>Conservation Status:</strong> Near Threatened</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="reptiles">
+                <img src="monitorlizard.jpg" alt="Lizard">
+                <div class="animal-card-content">
+                    <h3>Monitor Lizard</h3>
+                    <p><strong>Classification:</strong> Reptile</p>
+                    <p><strong>Habitat:</strong> Grasslands</p>
+                    <p><strong>Conservation Status:</strong> Least Concern</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="birds">
+                <img src="Roseate Spoonbill.jpg" alt="Spoonbill">
+                <div class="animal-card-content">
+                    <h3>Roseate Spoonbill</h3>
+                    <p><strong>Classification:</strong> Bird</p>
+                    <p><strong>Habitat:</strong> Wetlands</p>
+                    <p><strong>Conservation Status:</strong> Least Concern</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="land">
+                <img src="swedish reindeer.jpg" alt="reindeer">
+                <div class="animal-card-content">
+                    <h3>swedish Reindeer</h3>
+                    <p><strong>Classification:</strong> Mammal</p>
+                    <p><strong>Habitat:</strong> Mountains</p>
+                    <p><strong>Conservation Status:</strong> Vulnerable</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="water">
+                <img src="blackmollyfish.jpeg" alt="Black Molly Fish">
+                <div class="animal-card-content">
+                    <h3>Black Molly Fish</h3>
+                    <p><strong>Classification:</strong> Fish</p>
+                    <p><strong>Habitat:</strong> Ocean</p>
+                    <p><strong>Conservation Status:</strong> Least Concern</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="birds">
+                <img src="Scarlet Macaw.jpg" alt="Macaw">
+                <div class="animal-card-content">
+                    <h3>Scarlet Macaw</h3>
+                    <p><strong>Classification:</strong> Bird</p>
+                    <p><strong>Habitat:</strong> Tropical Forest</p>
+                    <p><strong>Conservation Status:</strong> Near Threatened</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="land">
+                <img src="gorillapic.jpg" alt="gorilla">
+                <div class="animal-card-content">
+                    <h3>Nigerian Gorilla</h3>
+                    <p><strong>Classification:</strong> Mammal</p>
+                    <p><strong>Habitat:</strong> Tropical Forest</p>
+                    <p><strong>Conservation Status:</strong> Endangered</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="water">
+                <img src="palette surgeonfish.jpeg" alt="Surgeon Fish">
+                <div class="animal-card-content">
+                    <h3>Palette Surgeonfish</h3>
+                    <p><strong>Classification:</strong> Fish</p>
+                    <p><strong>Habitat:</strong> Ocean</p>
+                    <p><strong>Conservation Status:</strong> Least Concern</p>
+                </div>
+            </div>
+             <div class="animal-card" data-category="reptiles">
+                <img src="Bearded dragons.jpg" alt="bearded dragon">
+                <div class="animal-card-content">
+                    <h3>Bearded Dragon</h3>
+                    <p><strong>Classification:</strong> Reptile</p>
+                    <p><strong>Habitat:</strong> Grasslands</p>
+                    <p><strong>Conservation Status:</strong> Near Threatened</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="land">
+                <img src="australian koala.jpg" alt="koala">
+                <div class="animal-card-content">
+                    <h3>Australian Koala</h3>
+                    <p><strong>Classification:</strong> Mammal</p>
+                    <p><strong>Habitat:</strong> Tropical Forest</p>
+                    <p><strong>Conservation Status:</strong> Least Concern</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="water">
+                <img src="Ram Cichlid.jpeg" alt="Ram Cichlid">
+                <div class="animal-card-content">
+                    <h3>Ram Cichlid Fish</h3>
+                    <p><strong>Classification:</strong> Fish</p>
+                    <p><strong>Habitat:</strong> Ocean</p>
+                    <p><strong>Conservation Status:</strong> Least Concern</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="water">
+                <img src="pufferfish.jpg" alt="Puffer Fish">
+                <div class="animal-card-content">
+                    <h3>Puffer Fish</h3>
+                    <p><strong>Classification:</strong> Fish</p>
+                    <p><strong>Habitat:</strong> Ocean</p>
+                    <p><strong>Conservation Status:</strong> Near Threatened</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="land">
+                <img src="javan rhinoceros.jpg" alt="rhino">
+                <div class="animal-card-content">
+                    <h3>Javan Rhinoceros</h3>
+                    <p><strong>Classification:</strong> Mammal</p>
+                    <p><strong>Habitat:</strong> Savanna</p>
+                    <p><strong>Conservation Status:</strong> Endangered</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="water">
+                <img src="seaturtle.jpg" alt="Sea Turtle">
+                <div class="animal-card-content">
+                    <h3>Sea Turtle</h3>
+                    <p><strong>Classification:</strong> Fish</p>
+                    <p><strong>Habitat:</strong> Ocean</p>
+                    <p><strong>Conservation Status:</strong> Least Concern</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="birds">
+                <img src="Mandarin duck.jpg" alt="Duck">
+                <div class="animal-card-content">
+                    <h3>Mandarin Duck</h3>
+                    <p><strong>Classification:</strong> Bird</p>
+                    <p><strong>Habitat:</strong> Wetlands</p>
+                    <p><strong>Conservation Status:</strong> Least Concern</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="water">
+                <img src="pinkoctopus.jpg" alt="Octopus">
+                <div class="animal-card-content">
+                    <h3>Pink Octopus</h3>
+                    <p><strong>Classification:</strong> Fish</p>
+                    <p><strong>Habitat:</strong> Ocean</p>
+                    <p><strong>Conservation Status:</strong> Near Threatened</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="land">
+                <img src="mexican grey wolf.jpg" alt="wolf">
+                <div class="animal-card-content">
+                    <h3>Mexican Grey Wolf</h3>
+                    <p><strong>Classification:</strong> Mammal</p>
+                    <p><strong>Habitat:</strong> Tropical Forest</p>
+                    <p><strong>Conservation Status:</strong> Endangered</p>
+                </div>
+            </div>
+            <div class="animal-card" data-category="water">
+                <img src="goldfish.jpg" alt="Gold Fish">
+                <div class="animal-card-content">
+                    <h3>Gold Fish</h3>
+                    <p><strong>Classification:</strong> Fish</p>
+                    <p><strong>Habitat:</strong> Ocean</p>
+                    <p><strong>Conservation Status:</strong> Least Concern</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="conservation-section">
+        <div class="container">
+            <div class="conservation-content">
+                <h2>Conservation at Central Zoo</h2>
+                <p>We are committed to protecting endangered species and their habitats through research, education, and conservation programs. Your visit supports our efforts to preserve wildlife for future generations.</p>
+                <a href="about.html" class="btn" style="margin-top: 20px;">Learn About Our Conservation Work</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Central Zoo</h3>
+                    <p>Dedicated to wildlife conservation, education, and providing exceptional experiences for our visitors since 1980.</p>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/CentralParkZoo" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://x.com/centralparkzoo/status/1842219649036951980" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/centralparkzoo/" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/results?search_query=central+zoo" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="animals.html">Animals</a></li>
+                        <li><a href="safari.html">Safari</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Visitor Information</h3>
+                    <ul>
+                        <li><a href="timings.html">Hours & Tickets</a></li>
+                        <li><a href="events.html">Events</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="contact.html">Feedback</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Wildlife Drive, Forest City</li>
+                        <li><i class="fas fa-phone"></i> (123) 456-7890</li>
+                        <li><i class="fas fa-envelope"></i> info@centralzoo.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Central Zoo. All rights reserved. | Dedicated to Wildlife Conservation</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navMenu = document.getElementById('navMenu');
+        
+        if (mobileMenuBtn && navMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                navMenu.classList.toggle('show');
+            });
+        }
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Animal Category Filter
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        const animalCards = document.querySelectorAll('.animal-card');
+        const heroVideo = document.getElementById('hero-video');
+        const heroTitle = document.getElementById('hero-title');
+        const heroDescription = document.getElementById('hero-description');
+
+        // Show all animals by default
+        function showAllAnimals() {
+            animalCards.forEach(card => {
+                card.style.display = 'block';
+            });
+        }
+
+        // Filter animals by category
+        function filterAnimals(category) {
+            animalCards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'block';
+                    // Add animation
+                    card.style.animation = 'fadeIn 0.5s ease';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Update hero section based on category
+        function updateHeroSection(videoSrc, title, description) {
+            // Change video source
+            heroVideo.src = videoSrc;
+            heroVideo.load();
+            heroVideo.play().catch(e => {
+                console.log("Video autoplay prevented, user interaction required");
+            });
+            
+            // Update title and description
+            heroTitle.textContent = title;
+            heroDescription.textContent = description;
+            
+            // Scroll to top to show the updated hero section
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Set up category buttons
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active button
+                categoryBtns.forEach(button => button.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const category = btn.getAttribute('data-category');
+                const videoSrc = btn.getAttribute('data-video');
+                const title = btn.getAttribute('data-title');
+                const description = btn.getAttribute('data-description');
+                
+                // Filter animals and update hero section
+                filterAnimals(category);
+                updateHeroSection(videoSrc, title, description);
+            });
+        });
+
+        // Initialize with all animals shown
+        showAllAnimals();
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add animation on scroll for animal cards
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe animal cards for animation
+        document.querySelectorAll('.animal-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(card);
+        });
+
+        // Video play/pause on visibility
+        document.addEventListener('visibilitychange', function() {
+            if (document.hidden) {
+                // Pause video when tab is not active
+                heroVideo.pause();
+            } else {
+                // Play video when tab is active
+                heroVideo.play().catch(e => {
+                    console.log("Video autoplay prevented");
+                });
+            }
+        });
+    </script>
+
+<script>
+    function searching() 
+    {
+      var keyword = document.getElementById('text').value;
+      
+      if (keyword === 'home')
+       {
+        window.location.href = "index.html";
+      } 
+      else if (keyword === 'about' )
+       {
+        window.location.href = "about.html";
+      }
+      else if (keyword === 'animals' )
+       {
+        window.location.href = "animals.html";
+      } 
+      else if (keyword === 'safari') 
+      {
+        window.location.href = "safari.html";
+      } 
+      else if (keyword === 'gallery') 
+      {
+        window.location.href = "gallery.html";
+      } 
+      else if (keyword === 'events') 
+      {
+        window.location.href = "events.html";
+      } 
+      else if (keyword === 'timings') 
+      {
+        window.location.href = "timings.html";
+      }
+      else if (keyword === 'contact') 
+      {
+        window.location.href = "contact.html";
+      }  
+      else 
+      {
+        alert("No match found!");
+      }
+    }
+
+    </script>
+</body>
+</html>
